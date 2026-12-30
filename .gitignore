@@ -1,0 +1,12 @@
+# yedekler sifre ve cihaza ozel bilgi icerir, asla yuklenmez
+yedek-*/
+EX520v-yedek/
+*.bin
+*.img
+*.tar.gz
+*.tgz
+known_hosts
+hedef.txt
+gonder.*
+*.log
+__pycache__/

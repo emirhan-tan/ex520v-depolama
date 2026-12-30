@@ -1,0 +1,8 @@
+# .bat CRLF kalmali: oldugu gibi sakla
+*.bat -text
+*.sh text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+kaynak/router/* text eol=lf
+*.ko binary

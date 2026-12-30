@@ -1,0 +1,38 @@
+EX520v KURTARMA KAĞIDI (internet gerekmez, kuruluma başlamadan telefonuna kopyala)
+==================================================================================
+
+Yeniden başlattıktan sonra 5 dakika bekle. Sırayla dene, işe yarayan basamakta dur.
+
+1. FİŞİ ÇEK, 10 SANİYE BEKLE, TAK
+   Kurulum sırasındaki deneme açılışlarında bir kez yeter: router eski depolamayla,
+   kurulum günündeki ayarlarla açılır.
+   Kurulum bittikten sonra router açılıyor ama ağa ulaşılamıyorsa: fişi tak, 40 saniye bekle,
+   çek. Bunu üç kez yap, dördüncüde takılı bırak. Router eski depolamaya kendisi döner.
+
+2. FAILSAFE (OpenWrt'nin kurtarma kipi)
+   - Bilgisayarın kablosunu router'ın LAN1 yuvasına tak (LAN2 ve LAN3'te çalışmaz).
+   - EX520v-Depolama.bat dosyasını aç, adresi Enter ile geç, 8 yaz, ekrandakileri uygula.
+   - Düğme: WPS. RESET'e basma.
+   - "SONUC: TAMAM" yazınca router eski depolamayla yeniden açılır.
+   Bilgisayarda internet geri gelmezse yönetici komut isteminde (kartının adını yaz):
+     netsh interface ipv4 set address name="Ethernet" source=dhcp
+
+3. FABRİKA AYARI
+   Router açılıyor ama kullanılamıyorsa: açıkken RESET'i 10 saniye basılı tut, bırak.
+   Ayarlar silinir, adres 192.168.1.1 olur. Wi-Fi, yazılımın HERKESE AÇIK varsayılan
+   şifresine döner: ilk iş onu değiştir. Yedeğin: ayar-yedek.tar.gz
+   (LuCI > Sistem > Yedekleme/Sistem Yazılımı Yükleme > Yedeklemeyi geri yükle).
+   DİKKAT: Fabrika ayarı YENİ DEPOYU SİLMEZ. İçindeki ayarlar ve şifreler router'da kalır
+   ama artık açılamaz. Temizlemek için menü 7. Router'ı başkasına vermeden önce de menü 7.
+
+4. SERİ KABLO (UART), yalnızca hiçbir şey açılmıyorsa
+   Bu araç önyükleyiciye ve çekirdeğe yazmadığı için gerekmesi beklenmez.
+   Yönerge: https://github.com/yibudak/ex520v-openwrt
+
+YAPMA
+ - Failsafe penceresini X ile kapatma, vazgeçmek için Ctrl+C kullan.
+ - Router'da elle ubiformat, mtd, fw_setenv veya ubiupdatevol yazma.
+ - Kurtarmak için orijinal yazılıma (tp_boot_idx=1) geçme, OpenWrt'ye dönüşü zor.
+
+ESKİ AYARLAR GELMİŞ, PAKETLER KAYBOLMUŞ GİBİYSE
+ Router eski depolamaya düşmüştür, verilerin duruyor. Menüden 5 ile bak, 6 ile yeniden aç.

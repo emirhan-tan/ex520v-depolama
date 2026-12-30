@@ -1,0 +1,33 @@
+#!/bin/sh
+# ctroot control, works on the extroot and on the internal overlay.
+# ctl durum|kuru|dene|kalici|kapat|onayla|oto-onay
+K=/lib/extroot; . $K/common.sh
+I=/overlay; T=""
+if on_extroot; then
+	u="$(ubi_of_mtd "$(mtd_of ubi0)")" || { echo "HATA: ubi0 bagli degil"; exit 1; }
+	I=/tmp/ctroot.i; T=1; mkdir -p $I
+	mount -t ubifs -o noatime "ubi$u:rootfs_data" $I || { echo "HATA: ic katman baglanamadi"; exit 1; }
+elif ! ic_katman; then
+	echo "HATA: /overlay ne extroot ne ic katman"; exit 1
+fi
+rc=0; ayar="$(cat $I/extroot.on 2>/dev/null)"
+case "$1" in
+kuru) rm -f $I/extroot.try; yaz $I/extroot.on kuru || rc=1 ;;
+dene) rm -f $I/extroot.try; yaz $I/extroot.on 1 || rc=1 ;;
+kalici) rm -f $I/extroot.try; yaz $I/extroot.on 3 || rc=1 ;;
+kapat) rm -f $I/extroot.on $I/extroot.try; [ ! -e $I/extroot.on ] || rc=1 ;;
+onayla)	# by hand; refused when this boot fell back to the internal overlay
+	if [ "$ayar" = kuru ] || on_extroot; then rm -f $I/extroot.try; echo "onaylandi"
+	else echo "HATA: bu acilis ic katmanda, onaylanmadi"; rc=1; fi ;;
+oto-onay) # used by the init script; only in permanent mode and only when the start got this far
+	if [ "$ayar" = 3 ] && on_extroot && pidof netifd >/dev/null
+	then rm -f $I/extroot.try; else rc=1; fi ;;
+durum)
+	on_extroot && echo "aktif: extroot" || echo "aktif: ic katman"
+	echo "ayar: ${ayar:-kapali}  bitmemis acilis: $(cat $I/extroot.try 2>/dev/null || echo 0)"
+	df -h /overlay | tail -n 1 ;;
+*) echo "kullanim: ctl durum|kuru|dene|kalici|kapat|onayla"; rc=1 ;;
+esac
+sync
+[ -z "$T" ] || umount $I
+exit $rc
