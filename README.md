@@ -18,7 +18,7 @@ Tek dosya: [`EX520v-Depolama.bat`](EX520v-Depolama.bat). Windows 10 / 11'de çif
   ancak kurulumun başında görür: hiçbir veriyi silmeden durur, durum "yarım" görünür, menü 7 ile temizlenir.
 - Yöntem **tek bir gerçek cihazda** denendi. Bu `.bat` ise baştan sona yalnızca sahte router'a karşı sınandı
   (ayrıntı: [Ne denendi, ne denenmedi](#ne-denendi-ne-denenmedi)).
-- **Garanti yok, sorumluluk sende.** Router'ın başında ol, işlem sırasında fişi çekme.
+- **Garanti yok, sorumluluk sende** ([Sorumluluk reddi](#sorumluluk-reddi)). Router'ın başında ol, işlem sırasında fişi çekme.
 - TP-Link ve OpenWrt ile bir bağı yoktur.
 
 ## Kullanım
@@ -125,6 +125,22 @@ aarch64-linux-gnu-as kaynak/modul/ctrw.S -o ctrw.o
 aarch64-linux-gnu-objdump -dr -j .init.text ctrw.o
 aarch64-linux-gnu-objdump -dr -j .init.text kaynak/modul/ctrw.ko
 ```
+
+## Sorumluluk reddi
+
+- Bu araç deneyseldir ve hiçbir garanti verilmeden, "olduğu gibi" sunulur.
+- Router'ın açılmaz hale gelebilir; ayarların, paketlerin ve TP-Link verisi silinebilir. En kötü durumda kurtarmak için
+  kasayı açıp seri kablo (UART) bağlamak gerekebilir.
+- Cihazın garanti dışı kalabilir. Cihaz internet sağlayıcına aitse önce sözleşmene bak.
+- Aracı kullanmak kendi kararın ve kendi sorumluluğundur. Cihaz arızası, veri kaybı, internet kesintisi ya da başka bir
+  zarardan, yasanın izin verdiği ölçüde sorumluluk kabul edilmez.
+- Ne yaptığından emin değilsen kurma. Kuracaksan önce bu sayfanın tamamını oku ve menü 2 ile yedek al.
+- OpenWrt'yi EX520v'ye taşıyan yibudak bu aracı geliştirmedi. Bu araçla ilgili sorunları ona değil,
+  [buraya](https://github.com/emirhan-tan/ex520v-depolama/issues) yaz.
+- TP-Link, Türk Telekom ve OpenWrt ile hiçbir bağı yoktur. Marka adları sahiplerine aittir.
+
+> **English:** Provided "as is", without warranty of any kind. It may brick your router, delete data or void your warranty.
+> You use it at your own risk; to the extent permitted by law, no liability is accepted for any damage.
 
 ## Lisans ve teşekkür
 
